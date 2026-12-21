@@ -182,7 +182,7 @@ jobs:
 
           Official changes in this version: https://github.com/${UPSTREAM}/releases/tag/${TAG}"
           gh release create "$FULL" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "CrossPoint ${VERSION} + add-ons (build ${FULL##*.})" --notes "$notes" --latest
+            --title "CrossPoint ${VERSION} + add-ons (build ${FULL##*.})" --notes "$notes" --draft
           if [ "${{ needs.build.result }}" != "success" ]; then
             echo "At least one device build failed; published what was built."
             exit 1
